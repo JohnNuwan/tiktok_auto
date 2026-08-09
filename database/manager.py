@@ -21,113 +21,113 @@ class VideoDatabase:
                 
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
-            
-            # Table des chaînes YouTube
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS channels (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    channel_id TEXT UNIQUE NOT NULL,
-                    channel_name TEXT NOT NULL,
-                    channel_url TEXT NOT NULL,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                )
-            ''')
-            
-            # Table des vidéos
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS videos (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT UNIQUE NOT NULL,
-                    title TEXT NOT NULL,
-                    description TEXT,
-                    duration INTEGER,
-                    upload_date DATE,
-                    view_count INTEGER,
-                    channel_id TEXT,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (channel_id) REFERENCES channels (channel_id)
-                )
-            ''')
-            
-            # Table des fichiers audio
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS audio_files (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT NOT NULL,
-                    file_path TEXT NOT NULL,
-                    file_size INTEGER,
-                    duration INTEGER,
-                    format TEXT,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
-                )
-            ''')
-            
-            # Table des fichiers de sous-titres
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS subtitle_files (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT NOT NULL,
-                    file_path TEXT NOT NULL,
-                    language TEXT NOT NULL,
-                    is_auto_generated BOOLEAN DEFAULT FALSE,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
-                )
-            ''')
-            
-            # Table des traductions
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS translations (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT NOT NULL,
-                    file_path TEXT NOT NULL,
-                    language TEXT NOT NULL,
-                    translation_method TEXT NOT NULL,
-                    original_language TEXT NOT NULL,
-                    segment_count INTEGER,
-                    file_size INTEGER,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
-                )
-            ''')
-            
-            # Table des fichiers TTS (synthèse vocale)
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS tts_files (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT NOT NULL,
-                    file_path TEXT NOT NULL,
-                    language TEXT NOT NULL,
-                    tts_engine TEXT NOT NULL,
-                    voice_preset TEXT,
-                    duration INTEGER,
-                    file_size INTEGER,
-                    source_vtt_path TEXT,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
-                )
-            ''')
-            
-            # Table des vidéos construites
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS video_builds (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    video_id TEXT NOT NULL,
-                    output_path TEXT NOT NULL,
-                    duration REAL,
-                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
-                )
-            ''')
-            
-            # Index pour video_builds
-            cursor.execute('''
-                CREATE INDEX IF NOT EXISTS idx_video_builds_video_id 
-                ON video_builds (video_id)
-            ''')
-            
-            conn.commit()
+                
+                # Table des chaînes YouTube
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS channels (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    channel_id TEXT UNIQUE NOT NULL,
+                                    channel_name TEXT NOT NULL,
+                                    channel_url TEXT NOT NULL,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                                )
+                ''')
+                
+                # Table des vidéos
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS videos (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT UNIQUE NOT NULL,
+                                    title TEXT NOT NULL,
+                                    description TEXT,
+                                    duration INTEGER,
+                                    upload_date DATE,
+                                    view_count INTEGER,
+                                    channel_id TEXT,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (channel_id) REFERENCES channels (channel_id)
+                                )
+                ''')
+                
+                # Table des fichiers audio
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS audio_files (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT NOT NULL,
+                                    file_path TEXT NOT NULL,
+                                    file_size INTEGER,
+                                    duration INTEGER,
+                                    format TEXT,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
+                                )
+                ''')
+                
+                # Table des fichiers de sous-titres
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS subtitle_files (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT NOT NULL,
+                                    file_path TEXT NOT NULL,
+                                    language TEXT NOT NULL,
+                                    is_auto_generated BOOLEAN DEFAULT FALSE,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
+                                )
+                ''')
+                
+                # Table des traductions
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS translations (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT NOT NULL,
+                                    file_path TEXT NOT NULL,
+                                    language TEXT NOT NULL,
+                                    translation_method TEXT NOT NULL,
+                                    original_language TEXT NOT NULL,
+                                    segment_count INTEGER,
+                                    file_size INTEGER,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
+                                )
+                ''')
+                
+                # Table des fichiers TTS (synthèse vocale)
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS tts_files (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT NOT NULL,
+                                    file_path TEXT NOT NULL,
+                                    language TEXT NOT NULL,
+                                    tts_engine TEXT NOT NULL,
+                                    voice_preset TEXT,
+                                    duration INTEGER,
+                                    file_size INTEGER,
+                                    source_vtt_path TEXT,
+                                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
+                                )
+                ''')
+                
+                # Table des vidéos construites
+                cursor.execute('''
+                                CREATE TABLE IF NOT EXISTS video_builds (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    video_id TEXT NOT NULL,
+                                    output_path TEXT NOT NULL,
+                                    duration REAL,
+                                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (video_id) REFERENCES videos (video_id)
+                                )
+                ''')
+                
+                # Index pour video_builds
+                cursor.execute('''
+                                CREATE INDEX IF NOT EXISTS idx_video_builds_video_id 
+                                ON video_builds (video_id)
+                ''')
+                
+                conn.commit()
             print("✅ Base de données initialisée avec succès")
         except sqlite3.OperationalError as e:
             print(f"❌ Erreur opérationnelle de la base de données: {e}")
