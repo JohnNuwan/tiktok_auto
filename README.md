@@ -316,7 +316,7 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 
 ## 📄 Licence
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+Ce projet est distribué sous la licence **[MITNC-1.0 (MIT + No Claude)](LICENSE)** (`LicenseRef-MITNC-1.0`). Le code source reste accessible et les usages commerciaux restent permis sous réserve des exclusions prévues par la licence. Les versions antérieures à ce changement restent régies par les conditions sous lesquelles elles ont été publiées.
 
 ---
 
